@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>研读台 · Research Workbench</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="row wrap"><strong><svg width="30" height="28" viewBox="0 0 30 28" aria-hidden="true"><path fill="#076455" d="M0 1L13 6V27L0 22ZM16 7L29 2V22L16 27Z"/><path stroke="#f3f1ea" stroke-width="2" d="M19 12L28 9M19 17L28 14"/></svg>研读台 <small>Research Workbench</small></strong><button id="help">使用指南 · Skills ↗</button></div></header>
+<main class="wrap">
+<section class="hero"><div><span class="cap" id="eyebrow"></span><h1 id="headline"></h1><p id="desc"></p></div><svg id="wave" viewBox="0 0 340 124" aria-hidden="true"></svg></section>
+<nav aria-label="工作模式"><button>文献汇报</button><button>课题进展</button><button>配对分析</button><button>生信结果</button></nav>
+<section class="desk">
+<article><div class="row"><h2 id="sourceLabel">原始材料</h2><div><button id="clear">清空</button><button id="sample">载入示例</button></div></div>
+<textarea aria-label="原始材料" id="source" spellcheck="false"></textarea>
+<div id="threshold" hidden><label>BH 上限 <input id="alpha" type="number" step="0.01" value="0.05" min="0.001" max="1"></label> <label>|log₂ FC| 下限 <input type="number" id="fc" value="1" min="0" step="0.1"></label></div>
+<p id="hint"></p><div class="row"><input id="file" type="file" hidden><button class="outline" id="upload">↑ 导入文件</button><button class="primary" id="run">生成提纲 →</button></div>
+<p id="msg" role="status"></p></article>
+<article id="right"><div class="row"><h2 id="target"></h2><small id="meta"></small></div><div id="out"></div><div id="actions"></div></article>
+</section>
+<details><summary>我为什么做这个工具</summary><p>在医学院读研时，我常常为了一句结论，做笔记时查一遍原文，准备组会时再查一次，临上台又翻一遍。于是我把原句和位置一起留在讲者备注里。哪怕我把幻灯片改成了自己的讲法，遇到追问也能找到依据。</p><p>网页适合快速整理材料。如果要读长文、比较论文或写逐页讲稿，可以用右上角指南里的 Codex Skills。示例里的研究数据都是虚构的。</p></details><footer>输入内容仅在当前页面处理，关闭前请导出。示例数据均为虚构。<span>Research Workbench　 /　 01</span></footer></main>
+<dialog id="guide"><form method="dialog"><button>关闭 ×</button></form><h2>用自己的材料试一遍</h2><p>第一行写标题，每一节另起一行，例如“方法：……”或单独一行 Methods。页面按固定标题摘取首段，点行号核对原文，也可以选中任意文字替换摘录。手动编辑讲稿后，请再次核对证据。下载 JSON 可以恢复提纲。</p><p>需要读 PDF、分析长文或写完整讲稿？下载完整项目后，在项目目录启动 Codex。按 README 安装五个 Skill，复制下方任务，把文件名改成自己的。</p><pre id="command"></pre><button id="copy" class="primary">复制任务</button><p>浏览器版使用本地规则，无需密钥。Codex 使用你的模型环境，请先移除敏感信息。导入文本请使用 UTF-8，数据表使用简单 CSV 或 TSV。</p><a href="README.md">阅读安装说明</a></dialog>
+<script src="vendor/pptx.js"></script><script src="skills/paper-reading/scripts/read.js"></script><script src="skills/research-brief/scripts/progress.js"></script><script src="skills/journal-deck/scripts/deck.js"></script><script src="skills/paired-study/scripts/paired.js"></script><script src="skills/bio-results/scripts/results.js"></script><script src="samples.js"></script><script src="app.js"></script>
+</body></html>

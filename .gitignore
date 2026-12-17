@@ -1,0 +1,11 @@
+.DS_Store
+node_modules/
+__pycache__/
+*.pptx
+*.pdf
+*.docx
+output/
+.env*
+
+.agents/
+.venv/
